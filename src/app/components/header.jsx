@@ -1,11 +1,12 @@
 import React from 'react'
+import Link from 'next/link'
 
-const header = () => {
+const Header = () => {
   return (
     <div>
       <header>
-        <div className="logo">
-            <Link href="/">
+        <div className="logo py-6 px-10 flex items-center gap-20">
+            <Link href="/home">
                 Home
             </Link>
             <Link href="/about">
@@ -20,4 +21,4 @@ const header = () => {
   )
 }
 
-export default header
+export default Header
