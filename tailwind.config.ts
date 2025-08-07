@@ -12,6 +12,18 @@ const config: Config = {
         background: "var(--background)",
         foreground: "var(--foreground)",
       },
+      fontFamily: {
+        
+      },
+      keyframes: {
+        underlineGrow: {
+          '0%': { width: '0%' },
+          '100%': { width: '100%' },
+        },
+      },
+      animation: {
+        underlineGrow: 'underlineGrow 10s linear forwards',
+      },
     },
   },
   plugins: [],

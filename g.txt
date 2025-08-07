@@ -1,0 +1,33 @@
+ useEffect(() => {
+    const el = imageRef.current;
+
+    // Initial animation - image comes from right
+    gsap.fromTo(
+      el,
+      { x: "100vw", opacity: 0 },
+      {
+        x: "0vw",
+        opacity: 1,
+        duration: 3.2,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 10%",
+          end: "top 30%",
+          toggleActions: "play none none reverse", // reverse on scroll back
+        },
+      }
+    );
+
+    // Move image to the right when scrolling down
+    gsap.to(el, {
+      x: "50vw", // Move to the right instead of left
+      opacity: 0.7, // Keep some opacity for visibility
+      scrollTrigger: {
+        trigger: el,
+        start: "top 50%",
+        end: "+=300",
+        scrub: true,
+      },
+    });
+  }, []);
